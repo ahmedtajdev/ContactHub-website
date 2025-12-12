@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>ContactHub - Smart Contact Manager</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+		rel="stylesheet">
+	<link rel="stylesheet" href="CSS/all.min.css">
+	<link rel="stylesheet" href="CSS/bootstrap.min.css">
+	<link rel="stylesheet" href="CSS/main.css">
+</head>
+
+<body>
+
+	<nav id="nav" class="navbar my-navbar bg-white py-3 fixed-top box-shadow-gray">
+		<div class="container flex-nowrap">
+			<div class="d-flex align-items-center">
+				<div
+					class="lg-square-rounded bg-gradient-violet text-white d-flex justify-content-center align-items-center me-3">
+					<i class="fa-contact-book fa-solid fa-lg"></i>
+				</div>
+				<div>
+					<h1 class="fs-4 fw-bold mb-0">
+						<span>Contact</span><span class="text-violet">Hub</span>
+					</h1>
+					<p class="fs-xs text-gray fw-medium mb-0">
+						Smart Contact Manager
+					</p>
+				</div>
+			</div>
+
+			<ul class="navbar-nav ms-auto d-flex flex-row">
+				<li class="nav-item px-1 mx-lg-2">
+					<button onclick="openContactForm()"
+						class="btn bg-gradient-violet text-white fs-sm fw-semibold px-3 py-2 rounded-3" title="Add Contact">
+						<i class="fa-plus fa-solid fa-sm"></i>
+						<span class="d-none d-sm-inline">Add Contact</span>
+					</button>
+				</li>
+				<li class="nav-item rounded-4 px-1 mx-2 d-none d-lg-block">
+					<a class="nav-link" href="#">
+						<i class="fa-bell fa-solid text-gray fa-sm"></i>
+						<span class="d-lg-none">Notifications</span>
+					</a>
+				</li>
+				<li class="nav-item rounded-4 px-1 mx-2 d-none d-lg-block">
+					<a class="nav-link" href="#">
+						<i class="fa-gear fa-solid text-gray fa-sm"></i>
+						<span class="d-lg-none">Settings</span>
+					</a>
+				</li>
+				<li class="nav-item px-1 mx-lg-2">
+					<div class="md-square-rounded overflow-hidden">
+						<img src="images/profile-image.jpg" class="w-100" alt="profile-image">
+					</div>
+				</li>
+			</ul>
+		</div>
+	</nav>
+
+	<section id="home" class="bg-gradient-gray">
+		<div class="container">
+			<div class="row g-4 position-relative">
+				<div class="col-12 col-md-6 col-lg-4">
+					<div class="d-flex align-items-center bg-white p-3 rounded-4 box-shadow-gray">
+						<div
+							class="xl-square-rounded bg-gradient-blue text-white d-flex justify-content-center align-items-center me-3">
+							<i class="fa-solid fa-users"></i>
+						</div>
+						<div>
+							<p class="text-gray fs-xs fw-medium text-uppercase mb-0">total</p>
+							<span id="totalContactCount" class="fs-4 fw-bold">0</span>
+						</div>
+					</div>
+				</div>
+				<div class="col-12 col-md-6 col-lg-4">
+					<div class="d-flex align-items-center bg-white p-3 rounded-4  box-shadow-gray">
+						<div
+							class="xl-square-rounded bg-gradient-orange text-white d-flex justify-content-center align-items-center me-3">
+							<i class="fa-solid fa-star"></i>
+						</div>
+						<div>
+							<p class="text-gray fs-xs fw-medium text-uppercase mb-0">Favorites</p>
+							<span id="favoriteContactCount" class="fs-4 fw-bold">0</span>
+						</div>
+					</div>
+				</div>
+				<div class="col-12 col-md-6 col-lg-4">
+					<div class="d-flex align-items-center bg-white p-3 rounded-4 box-shadow-gray">
+						<div
+							class="xl-square-rounded bg-gradient-red text-white d-flex justify-content-center align-items-center me-3">
+							<i class="fa-solid fa-heartbeat"></i>
+						</div>
+						<div>
+							<p class="text-gray fs-xs fw-medium text-uppercase mb-0">Emergency</p>
+							<span id="emergencyContactCount" class="fs-4 fw-bold">0</span>
+						</div>
+					</div>
+				</div>
+				<div class="col-xl-8">
+					<div class="col-12">
+						<h2 class="fw-bold mb-2">All Contacts</h2>
+						<p class="text-gray fs-sm fw-medium mb-4">Manage and organize your <span id="contactCount">0</span> contacts
+						</p>
+						<div class="mb-3 position-relative">
+							<input oninput="displayAllContacts()" type="search"
+								class="form-control px-5 py-3 rounded-4 box-shadow-gray" id="searchInput"
+								placeholder="Search by name, phone, or email...">
+							<label for="searchInput" class="form-label position-absolute top-50 translate-middle-y">
+								<i class="fa-magnifying-glass fa-solid text-gray"></i>
+							</label>
+						</div>
+					</div>
+					<div id="contactsContainer" class="row g-3">
+
+					</div>
+				</div>
+				<div class="col-xl-4">
+					<div class="bg-white rounded-4 overflow-hidden mb-4 box-shadow-gray">
+						<div class="bg-orange-10 p-4">
+							<div class="d-flex align-items-center">
+								<div
+									class="sm-square-rounded bg-gradient-orange text-white d-flex justify-content-center align-items-center me-3">
+									<i class="fa-star fa-solid fa-sm"></i>
+								</div>
+								<div>
+									<h3 class="fs-6 fw-semibold mb-0">Favorites</h3>
+									<p class="text-gray fs-xs mb-0">Quick access to starred contacts</p>
+								</div>
+							</div>
+						</div>
+						<div class="bg-white">
+							<ul id="favoritesContainer" class="p-3 pb-0">
+								
+							</ul>
+						</div>
+					</div>
+					<div class="bg-white rounded-4 overflow-hidden box-shadow-gray">
+						<div class="bg-red-10 p-4">
+							<div class="d-flex align-items-center">
+								<div
+									class="sm-square-rounded bg-gradient-red text-white d-flex justify-content-center align-items-center me-3">
+									<i class="fa-heartbeat fa-solid fa-sm"></i>
+								</div>
+								<div>
+									<h3 class="fs-6 fw-semibold mb-0">Emergency</h3>
+									<p class="text-gray fs-xs mb-0">Important contacts for urgent calls</p>
+								</div>
+							</div>
+						</div>
+						<div class="bg-white">
+							<ul id="emergencyContainer" class="p-3 pb-0">
+
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		</div>
+		</div>
+	</section>
+
+	<section id="contactForm" class="d-none box-shadow-gray rounded-4">
+		<div class="bg-white rounded-4">
+			<div class="d-flex justify-content-between align-items-center border-bottom  p-3">
+				<h2 class="fs-5 fw-bold">Add New Contact</h2>
+				<button onclick="closeContactForm()" class="btn">
+					<i class="fa-x fa-solid text-gray"></i>
+				</button>
+			</div>
+			<div
+				class="xxl-circle bg-gradient-blue m-auto d-flex justify-content-center align-items-center text-white fs-2 mt-4 mb-3">
+				<i class="fa-user fa-solid"></i>
+			</div>
+			<div class="mb-3 d-flex justify-content-center">
+				<label for="contactImage" class="btn change-photo-btn bg-gray-20 text-gray">
+					<i class="fa-camera fa-solid"></i>
+					Change Photo
+				</label>
+				<input class="form-control d-none" type="file" id="contactImage">
+			</div>
+			<div class="p-3">
+				<div class="mb-3">
+					<label for="FullName" class="form-label">Full Name</label>
+					<input oninput="validateFullName()" type="text" class="form-control" id="FullName"
+						placeholder="Enter full name" required>
+					<div id="fullNameMsg" class="alert alert-danger mt-2 d-none">Only letters, spaces, hyphens, and apostrophes
+						are allowed.</div>
+				</div>
+				<div class="mb-3">
+					<label for="phoneNumber" class="form-label">Phone Number</label>
+					<input oninput="validatePhoneNumber()" type="tel" class="form-control" id="phoneNumber"
+						placeholder="eg., 01012345678" required>
+					<div id="phoneNumberMsg" class="alert alert-danger mt-2 d-none">Please enter a valid number starting with 010,
+						011, 012, or 015 followed by 8 digits. No spaces or special characters allowed.</div>
+				</div>
+				<div class="mb-3">
+					<label for="email" class="form-label">Email Address</label>
+					<input oninput="validateEmail()" type="email" class="form-control" id="email" placeholder="name@example.com">
+					<div id="emailMsg" class="alert alert-danger mt-2 d-none">Please enter a valid email address in the format:
+						example@domain.com
+						. Only letters, numbers, and standard email symbols are allowed.</div>
+				</div>
+				<div class="mb-3">
+					<label for="address" class="form-label">Address</label>
+					<input oninput="validateAddress()" type="text" class="form-control" id="address" placeholder="Enter address">
+					<div id="addressMsg" class="alert alert-danger mt-2 d-none">Please use only letters, numbers, spaces, commas, periods, apostrophes, hashtags, and hyphens.</div>
+				</div>
+				<div class="mb-3">
+					<label for="group" class="form-label">Group</label>
+					<select class="form-select" id="group" aria-label="Default select example" required>
+						<option selected disabled>Select a group</option>
+						<option value="Family">Family</option>
+						<option value="Friends">Friends</option>
+						<option value="Work">Work</option>
+						<option value="School">School</option>
+						<option value="Other">Other</option>
+					</select>
+				</div>
+				<div class="mb-4">
+					<label for="notes" class="form-label">Notes</label>
+					<textarea oninput="validateNotes()" class="form-control" placeholder="Add notes about this contact" id="notes"></textarea>
+					<div id="notesMsg" class="alert alert-danger mt-2 d-none">Your input must contain at least one English letter (A–Z). Please include at least one alphabetic character.</div>
+				</div>
+				<div class="d-flex align-items-center mb-4">
+					<div class="form-check me-4">
+						<input class="form-check-input" type="checkbox" value="isFavorite" id="favorite">
+						<label class="form-check-label text-gray" for="favorite">
+							<i class="fa-star fa-solid text-warning fa-sm"></i>
+							Favorite
+						</label>
+					</div>
+					<div class="form-check">
+						<input class="form-check-input" type="checkbox" value="isEmergency" id="emergency">
+						<label class="form-check-label text-gray" for="emergency">
+							<i class="fa-heartbeat fa-solid text-red fa-sm"></i>
+							Emergency
+						</label>
+					</div>
+				</div>
+				<div class="row g-3">
+					<div class="col-md-6">
+						<button onclick="closeContactForm()" type="button"
+							class="btn bg-gray text-gray fs-sm fw-semibold w-100 rounded-3 py-2">Cancel</button>
+					</div>
+					<div class="col-md-6 order-first order-md-last">
+						<button id="saveContactBtn" onclick="addContact()" type="button"
+							class="btn bg-gradient-violet text-white fs-sm fw-semibold w-100 rounded-3 py-2">
+							<i class="fa-check fa-solid"></i>
+							Add Contact
+						</button>
+						<button id="updateContactBtn" onclick="updateContact()" type="button"
+							class="btn bg-gradient-violet text-white fs-sm fw-semibold w-100 rounded-3 py-2 d-none">
+							<i class="fa-check fa-solid"></i>
+							Update Contact
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+
+
+	<script src="JS/bootstrap.bundle.min.js"></script>
+	<script src="JS/index.js"></script>
+</body>
+
+</html>
